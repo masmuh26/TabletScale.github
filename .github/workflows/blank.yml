@@ -13,6 +13,41 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Rapikan struktur folder Android
+        run: |
+          mkdir -p app/src/main/java/com/tabletscale/app/core
+          mkdir -p app/src/main/java/com/tabletscale/app/data
+          mkdir -p app/src/main/java/com/tabletscale/app/model
+          mkdir -p app/src/main/java/com/tabletscale/app/service
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p gradle/wrapper
+
+          [ -f build.gradle.kts ] && mv build.gradle.kts app/build.gradle.kts
+          [ -f proguard-rules.pro ] && mv proguard-rules.pro app/proguard-rules.pro
+          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/AndroidManifest.xml
+          [ -f MainActivity.kt ] && mv MainActivity.kt app/src/main/java/com/tabletscale/app/MainActivity.kt
+          [ -f DisplayController.kt ] && mv DisplayController.kt app/src/main/java/com/tabletscale/app/core/DisplayController.kt
+          [ -f DisplayMetricsHelper.kt ] && mv DisplayMetricsHelper.kt app/src/main/java/com/tabletscale/app/core/DisplayMetricsHelper.kt
+          [ -f PreferenceHelper.kt ] && mv PreferenceHelper.kt app/src/main/java/com/tabletscale/app/data/PreferenceHelper.kt
+          [ -f ScreenProfile.kt ] && mv ScreenProfile.kt app/src/main/java/com/tabletscale/app/model/ScreenProfile.kt
+          [ -f TabletTileService.kt ] && mv TabletTileService.kt app/src/main/java/com/tabletscale/app/service/TabletTileService.kt
+          [ -f activity_main.xml ] && mv activity_main.xml app/src/main/res/layout/activity_main.xml
+          [ -f colors.xml ] && mv colors.xml app/src/main/res/values/colors.xml
+          [ -f strings.xml ] && mv strings.xml app/src/main/res/values/strings.xml
+          [ -f themes.xml ] && mv themes.xml app/src/main/res/values/themes.xml
+          [ -f ic_tablet_logo.xml ] && mv ic_tablet_logo.xml app/src/main/res/drawable/ic_tablet_logo.xml
+          [ -f ic_tile_tablet.xml ] && mv ic_tile_tablet.xml app/src/main/res/drawable/ic_tile_tablet.xml
+          [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/gradle-wrapper.properties
+
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.7.2" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+          }
+          EOF
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
